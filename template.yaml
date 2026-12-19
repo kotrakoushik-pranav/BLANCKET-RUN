@@ -1,0 +1,398 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Blanket Run - serverless winter donation and delivery platform
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Set this to the exact deployed frontend origin before public launch.
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Handler: app.lambda_handler
+    CodeUri: src/
+    Timeout: 30
+    MemorySize: 512
+    Environment:
+      Variables:
+        USERS_TABLE: !Ref UsersTable
+        DONATIONS_TABLE: !Ref DonationsTable
+        REQUESTS_TABLE: !Ref RequestsTable
+        TASKS_TABLE: !Ref TasksTable
+        USER_POOL_ID: !Ref UserPool
+        APP_CLIENT_ID: !Ref UserPoolClient
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+
+Resources:
+  BlanketRunHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      FailOnWarnings: true
+      DefinitionBody:
+        openapi: '3.0.1'
+        info:
+          title: Blanket Run API
+          version: '1.0'
+        paths: {}
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+        MaxAge: 600
+      Auth:
+        DefaultAuthorizer: CognitoJwtAuthorizer
+        Authorizers:
+          CognitoJwtAuthorizer:
+            IdentitySource: '$request.header.Authorization'
+            JwtConfiguration:
+              issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}'
+              audience:
+                - !Ref UserPoolClient
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: BlanketRunUsers
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      MfaConfiguration: OFF
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+          TemporaryPasswordValidityDays: 7
+      Schema:
+        - Name: role
+          AttributeDataType: String
+          Mutable: false
+          Required: false
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: BlanketRunWebClient
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      ReadAttributes:
+        - email
+        - email_verified
+        - name
+        - custom:role
+      WriteAttributes:
+        - email
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 8
+      IdTokenValidity: 8
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: hours
+        IdToken: hours
+        RefreshToken: days
+
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-Users'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+
+  DonationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-Donations'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: donationId
+          AttributeType: S
+        - AttributeName: donorId
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+        - AttributeName: openPK
+          AttributeType: S
+        - AttributeName: openSK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: donationId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: byDonor
+          KeySchema:
+            - AttributeName: donorId
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: byOpen
+          KeySchema:
+            - AttributeName: openPK
+              KeyType: HASH
+            - AttributeName: openSK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  RequestsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-Requests'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: requestId
+          AttributeType: S
+        - AttributeName: shelterId
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+        - AttributeName: openPK
+          AttributeType: S
+        - AttributeName: openSK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: requestId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: byShelter
+          KeySchema:
+            - AttributeName: shelterId
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: byOpen
+          KeySchema:
+            - AttributeName: openPK
+              KeyType: HASH
+            - AttributeName: openSK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  TasksTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-Tasks'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: taskId
+          AttributeType: S
+        - AttributeName: availablePK
+          AttributeType: S
+        - AttributeName: availableSK
+          AttributeType: S
+        - AttributeName: volunteerId
+          AttributeType: S
+        - AttributeName: updatedAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: taskId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: byAvailable
+          KeySchema:
+            - AttributeName: availablePK
+              KeyType: HASH
+            - AttributeName: availableSK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: byVolunteer
+          KeySchema:
+            - AttributeName: volunteerId
+              KeyType: HASH
+            - AttributeName: updatedAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  BackendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-api'
+      Policies:
+        - Statement:
+            - Sid: DynamoDbReadWriteForAppTables
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+                - dynamodb:Query
+                - dynamodb:TransactWriteItems
+              Resource:
+                - !GetAtt UsersTable.Arn
+                - !Sub '${UsersTable.Arn}/index/*'
+                - !GetAtt DonationsTable.Arn
+                - !Sub '${DonationsTable.Arn}/index/*'
+                - !GetAtt RequestsTable.Arn
+                - !Sub '${RequestsTable.Arn}/index/*'
+                - !GetAtt TasksTable.Arn
+                - !Sub '${TasksTable.Arn}/index/*'
+            - Sid: CognitoUserAdministration
+              Effect: Allow
+              Action:
+                - cognito-idp:AdminCreateUser
+                - cognito-idp:AdminSetUserPassword
+                - cognito-idp:AdminGetUser
+                - cognito-idp:AdminDeleteUser
+              Resource: !GetAtt UserPool.Arn
+            - Sid: CognitoPublicLogin
+              Effect: Allow
+              Action:
+                - cognito-idp:InitiateAuth
+              Resource: '*'
+      Events:
+        Register:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /auth/register
+            Method: POST
+            Auth:
+              Authorizer: NONE
+        Login:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /auth/login
+            Method: POST
+            Auth:
+              Authorizer: NONE
+        PublicStats:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /stats
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        GetMe:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /me
+            Method: GET
+        ListDonations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /donations
+            Method: GET
+        CreateDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /donations
+            Method: POST
+        GetDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /donations/{id}
+            Method: GET
+        UpdateDonationStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /donations/{id}/status
+            Method: PATCH
+        ListRequests:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /requests
+            Method: GET
+        CreateRequest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /requests
+            Method: POST
+        GetRequest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /requests/{id}
+            Method: GET
+        UpdateRequestStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /requests/{id}/status
+            Method: PATCH
+        AvailableTasks:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /tasks/available
+            Method: GET
+        MyTasks:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /tasks/mine
+            Method: GET
+        ClaimTask:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /tasks/{id}/claim
+            Method: POST
+        UpdateTaskStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunHttpApi
+            Path: /tasks/{id}/status
+            Method: PATCH
+        MatchingSweep:
+          Type: Schedule
+          Properties:
+            Schedule: rate(5 minutes)
+            Enabled: true
+            Input: '{"source":"blanket-run.matching-sweep"}'
+
+Outputs:
+  ApiBaseUrl:
+    Description: API Gateway HTTP API base URL. Paste into frontend/config.js.
+    Value: !Sub 'https://${BlanketRunHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  CognitoUserPoolId:
+    Description: Cognito user pool ID.
+    Value: !Ref UserPool
+  CognitoAppClientId:
+    Description: Cognito web app client ID.
+    Value: !Ref UserPoolClient
+  BackendLambdaName:
+    Description: Backend Lambda function name.
+    Value: !Ref BackendFunction

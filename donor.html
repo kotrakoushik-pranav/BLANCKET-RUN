@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donor dashboard – Blanket Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">Blanket Run</a>
+    <span style="color:#9dd5e8;font-size:.9rem;margin-left:4px">/ Donor</span>
+    <button class="btn btn-sm btn-ghost" id="logout" type="button" style="color:#cfe0ec;border-color:#4a6a8a;margin-left:auto">Log out</button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="side" aria-label="Donor sections">
+    <a href="#overview" aria-current="true">📊 Overview</a>
+    <a href="#new">➕ Add donation</a>
+    <a href="#history">📋 Donation history</a>
+    <a href="#profile">👤 Profile</a>
+  </nav>
+
+  <main class="main" id="main">
+    <div id="alerts" role="status" aria-live="polite"></div>
+
+    <!-- Overview -->
+    <section id="overview">
+      <h1>Your donations</h1>
+      <p class="text-muted">Track what you've donated and follow each item's journey to delivery.</p>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-number" id="statTotal">—</span><span class="stat-label">Total</span></div>
+        <div class="stat-card"><span class="stat-number" id="statAvailable">—</span><span class="stat-label">Available</span></div>
+        <div class="stat-card"><span class="stat-number" id="statClaimed">—</span><span class="stat-label">Claimed / In transit</span></div>
+        <div class="stat-card"><span class="stat-number" id="statDelivered">—</span><span class="stat-label">Delivered</span></div>
+      </div>
+    </section>
+
+    <!-- Add donation -->
+    <section id="new">
+      <h2>Add a donation</h2>
+      <p class="text-muted">Fill in the details below. The system will match your donation with shelter requests automatically.</p>
+      <form id="donationForm" class="form-card" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="itemType">Item type</label>
+            <select id="itemType" required>
+              <option value="">Choose…</option>
+              <option>Blanket</option>
+              <option>Jacket</option>
+              <option>Sweater</option>
+              <option>Socks</option>
+              <option>Gloves and hats</option>
+              <option>Other</option>
+            </select>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input id="quantity" type="number" min="1" max="500" step="1" required placeholder="e.g. 10">
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="condition">Condition</label>
+            <select id="condition" required>
+              <option value="">Choose…</option>
+              <option value="new">New – unused, with or without tags</option>
+              <option value="good">Good – gently used, clean</option>
+              <option value="fair">Fair – worn but functional</option>
+            </select>
+            <span class="err"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pickupLocation">Pickup address</label>
+          <input id="pickupLocation" autocomplete="street-address" required placeholder="Full address where items can be collected, e.g. 12 Main Street, Chennai">
+          <span class="err"></span>
+        </div>
+        <div class="field">
+          <label for="description">Notes for the volunteer <span style="font-weight:400;color:var(--mute)">(optional)</span></label>
+          <textarea id="description" rows="3" maxlength="500" placeholder="Gate code, contact number, best collection times…"></textarea>
+        </div>
+        <button class="btn" id="donationSubmit" type="submit">Add donation</button>
+      </form>
+    </section>
+
+    <!-- History -->
+    <section id="history">
+      <h2>Donation history and status</h2>
+      <div id="historyState"></div>
+      <div class="tablewrap" id="historyWrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Condition</th>
+              <th>Pickup address</th>
+              <th>Status</th>
+              <th>Progress</th>
+              <th>Created</th>
+              <th><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile">
+      <h2>Profile</h2>
+      <div class="card" id="profileCard" style="max-width:480px">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="common.js"></script>
+<script src="donor.js"></script>
+</body>
+</html>

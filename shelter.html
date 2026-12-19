@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shelter dashboard – Blanket Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">Blanket Run</a>
+    <span style="color:#9dd5e8;font-size:.9rem;margin-left:4px">/ Shelter</span>
+    <button class="btn btn-sm btn-ghost" id="logout" type="button" style="color:#cfe0ec;border-color:#4a6a8a;margin-left:auto">Log out</button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="side" aria-label="Shelter sections">
+    <a href="#overview" aria-current="true">📊 Overview</a>
+    <a href="#new-request">📝 Request supplies</a>
+    <a href="#available">📦 Available supplies</a>
+    <a href="#requests">📋 My requests</a>
+    <a href="#profile">👤 Profile</a>
+  </nav>
+
+  <main class="main" id="main">
+    <div id="alerts" role="status" aria-live="polite"></div>
+
+    <!-- Overview -->
+    <section id="overview">
+      <h1>Shelter dashboard</h1>
+      <p class="text-muted">Post supply requests and track matching. Blanket Run automatically pairs your requests with available donations.</p>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-number" id="statRequests">—</span><span class="stat-label">Total requests</span></div>
+        <div class="stat-card"><span class="stat-number" id="statPending">—</span><span class="stat-label">Active</span></div>
+        <div class="stat-card"><span class="stat-number" id="statFulfilled">—</span><span class="stat-label">Fulfilled</span></div>
+        <div class="stat-card"><span class="stat-number" id="statSupplies">—</span><span class="stat-label">Available units</span></div>
+      </div>
+    </section>
+
+    <!-- Request form -->
+    <section id="new-request">
+      <h2>Request winter supplies</h2>
+      <p class="text-muted">Submit what your shelter needs. Matching with available donations happens automatically within seconds.</p>
+      <form id="requestForm" class="form-card" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="itemType">Item type</label>
+            <select id="itemType" required>
+              <option value="">Choose…</option>
+              <option>Blanket</option>
+              <option>Jacket</option>
+              <option>Sweater</option>
+              <option>Socks</option>
+              <option>Gloves and hats</option>
+              <option>Other</option>
+            </select>
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity needed</label>
+            <input id="quantity" type="number" min="1" max="1000" step="1" required placeholder="e.g. 50">
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="urgency">Urgency</label>
+            <select id="urgency" required>
+              <option value="low">Low — within the week</option>
+              <option value="medium" selected>Medium — within 2–3 days</option>
+              <option value="high">High — within 24 hours</option>
+              <option value="critical">Critical — today</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="location">Delivery address</label>
+          <input id="location" autocomplete="street-address" maxlength="200" required placeholder="Full address where items should be delivered">
+          <span class="err"></span>
+        </div>
+        <button class="btn" id="requestSubmit" type="submit">Submit request</button>
+      </form>
+    </section>
+
+    <!-- Available donations -->
+    <section id="available">
+      <h2>Available donations</h2>
+      <p class="text-muted">Currently unmatched supply listings. Matching happens automatically — this list updates in real time.</p>
+      <div id="availableDonations">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+    </section>
+
+    <!-- My requests -->
+    <section id="requests">
+      <h2>Active requests</h2>
+      <div id="activeRequests">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+
+      <h2 class="mt-lg">Request history</h2>
+      <div id="requestHistory"></div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile">
+      <h2>Shelter profile</h2>
+      <div class="card" id="profileCard" style="max-width:480px">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="common.js"></script>
+<script src="shelter.js"></script>
+</body>
+</html>

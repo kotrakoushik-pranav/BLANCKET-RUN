@@ -1,0 +1,13 @@
+BLANKET RUN — START HERE
+
+1. Extract this ZIP somewhere convenient, such as Documents\BlanketRun.
+2. Open the extracted blanket-run folder in VS Code (File > Open Folder).
+3. Open frontend/index.html with Live Server to preview the UI.
+4. For now, do not run sam deploy. First install/check the backend prerequisites and run the unit tests from backend/README.md.
+5. The frontend's API_BASE is intentionally blank until a successful backend deployment.
+
+Important:
+- Keep the whole folder structure intact.
+- Do not move individual JS files out of frontend/.
+- No AWS resources are created by extracting or opening this project.
+- Never put AWS access keys, passwords, or other secrets in frontend/config.js or GitHub.

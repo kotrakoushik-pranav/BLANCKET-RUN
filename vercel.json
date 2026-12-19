@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "api/index.py"
+    },
+    {
+      "src": "/",
+      "dest": "frontend/index.html"
+    },
+    {
+      "src": "/donor",
+      "dest": "frontend/donor.html"
+    },
+    {
+      "src": "/donor.html",
+      "dest": "frontend/donor.html"
+    },
+    {
+      "src": "/shelter",
+      "dest": "frontend/shelter.html"
+    },
+    {
+      "src": "/shelter.html",
+      "dest": "frontend/shelter.html"
+    },
+    {
+      "src": "/volunteer",
+      "dest": "frontend/volunteer.html"
+    },
+    {
+      "src": "/volunteer.html",
+      "dest": "frontend/volunteer.html"
+    },
+    {
+      "src": "/style.css",
+      "dest": "frontend/style.css"
+    },
+    {
+      "src": "/config.js",
+      "dest": "frontend/config.js"
+    },
+    {
+      "src": "/api.js",
+      "dest": "frontend/api.js"
+    },
+    {
+      "src": "/auth-ui.js",
+      "dest": "frontend/auth-ui.js"
+    },
+    {
+      "src": "/common.js",
+      "dest": "frontend/common.js"
+    },
+    {
+      "src": "/donor.js",
+      "dest": "frontend/donor.js"
+    },
+    {
+      "src": "/shelter.js",
+      "dest": "frontend/shelter.js"
+    },
+    {
+      "src": "/volunteer.js",
+      "dest": "frontend/volunteer.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/$1"
+    }
+  ]
+}

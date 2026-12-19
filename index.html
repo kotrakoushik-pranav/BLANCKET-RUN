@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blanket Run – Donate warmth. Deliver hope.</title>
+  <meta name="description" content="Blanket Run connects donors, shelters and volunteers to get winter essentials to people who need them most.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ── Navbar ────────────────────────────────────────────────────── -->
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">Blanket Run</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">Menu</button>
+    <nav aria-label="Primary navigation">
+      <ul id="navList">
+        <li><a href="#problem">The need</a></li>
+        <li><a href="#roles">Get involved</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><button class="btn btn-sm" data-auth="login">Log in</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ──────────────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="heroHeading">
+    <div class="container">
+      <span class="hero-eyebrow">WeMakeDevs Winter Hacks 2026</span>
+      <h1 id="heroHeading">Donate warmth.<br>Deliver hope.</h1>
+      <p>Winter is hardest for people without shelter. Blanket Run puts donors, shelters and volunteers on one platform so a spare jacket reaches someone who needs it tonight.</p>
+      <div class="hero-actions">
+        <button class="btn" data-auth="register">Create a free account</button>
+        <a class="btn btn-hero-ghost" href="#how">See how it works</a>
+      </div>
+
+      <div class="hero-stats" id="heroStats" aria-live="polite">
+        <div class="hero-stat">
+          <span class="hero-stat-number" id="hStatDonations">—</span>
+          <span class="hero-stat-label">Donations listed</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" id="hStatDelivered">—</span>
+          <span class="hero-stat-label">Deliveries completed</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" id="hStatShelters">—</span>
+          <span class="hero-stat-label">Shelters served</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" id="hStatVolunteers">—</span>
+          <span class="hero-stat-label">Volunteers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Problem ───────────────────────────────────────────────── -->
+  <section id="problem" aria-labelledby="problemHeading">
+    <div class="container two-col">
+      <div>
+        <span class="section-label">The problem</span>
+        <h2 id="problemHeading" class="section-title">Supplies and need rarely meet</h2>
+        <p>People want to give blankets and coats. Shelters run short. Volunteers are ready to help. But offers and requests sit in separate group chats and spreadsheets, so winter supplies go unused while people stay cold.</p>
+      </div>
+      <div>
+        <span class="section-label">The solution</span>
+        <h2 class="section-title">One shared list, one clear route</h2>
+        <p>Donors list what they have and where to collect it. Shelters post what they need and how urgently. Volunteers claim a pickup and report each leg of the delivery — so everyone sees the same live status.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Roles ─────────────────────────────────────────────────── -->
+  <section id="roles" class="section-alt" aria-labelledby="rolesHeading">
+    <div class="container">
+      <div class="landing-section-heading">
+        <span class="section-label">Choose your role</span>
+        <h2 id="rolesHeading" class="section-title">Three ways to make a difference</h2>
+        <p class="section-lead">Each role has its own dashboard, purpose and workflow. Register with the role that fits you.</p>
+      </div>
+      <div class="role-grid">
+        <a class="role-card donor-card" href="donor.html">
+          <span class="role-icon">🎁</span>
+          <h3>Donor</h3>
+          <p>List blankets, jackets and other winter essentials. Set a pickup address and follow your donation all the way to delivery.</p>
+          <span class="btn btn-sm">Open donor dashboard</span>
+        </a>
+        <a class="role-card shelter-card" href="shelter.html">
+          <span class="role-icon">🏠</span>
+          <h3>Shelter</h3>
+          <p>Post supply requests with quantities and urgency. Blanket Run automatically matches open requests with available donations.</p>
+          <span class="btn btn-sm">Open shelter dashboard</span>
+        </a>
+        <a class="role-card volunteer-card" href="volunteer.html">
+          <span class="role-icon">🚗</span>
+          <h3>Volunteer</h3>
+          <p>Claim a nearby pickup task and update the delivery in real time. Exact addresses revealed only after a successful claim.</p>
+          <span class="btn btn-sm">Open volunteer dashboard</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ──────────────────────────────────────────── -->
+  <section id="how" aria-labelledby="howHeading">
+    <div class="container">
+      <div class="landing-section-heading">
+        <span class="section-label">The workflow</span>
+        <h2 id="howHeading" class="section-title">How it works</h2>
+        <p class="section-lead">The whole chain — from donation listing to final delivery — takes four steps.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h4>Donor lists items</h4>
+          <p>Item type, quantity, condition and a pickup address. Submissions are live immediately.</p>
+        </div>
+        <div class="step-card">
+          <h4>Shelter posts a request</h4>
+          <p>Quantity needed and how urgent it is — Low, Medium, High or Critical. The system matches automatically.</p>
+        </div>
+        <div class="step-card">
+          <h4>Volunteer claims the task</h4>
+          <p>Only one volunteer can hold each task. The claim is atomic — no double-booking ever.</p>
+        </div>
+        <div class="step-card">
+          <h4>Status updates as it moves</h4>
+          <p>Assigned → Picked Up → In Transit → Delivered. Everyone sees the same live progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Impact ────────────────────────────────────────────────── -->
+  <section id="impact" class="section-alt" aria-labelledby="impactHeading" aria-live="polite">
+    <div class="container">
+      <div class="landing-section-heading">
+        <span class="section-label">Real numbers</span>
+        <h2 id="impactHeading" class="section-title">Impact so far</h2>
+        <p class="section-lead">These figures come directly from the live database — not placeholders.</p>
+      </div>
+      <div class="impact-grid" id="impactStats">
+        <div class="impact-card">
+          <span class="impact-number" id="iStatDonations">—</span>
+          <span class="impact-label">Donations listed</span>
+        </div>
+        <div class="impact-card">
+          <span class="impact-number" id="iStatDelivered">—</span>
+          <span class="impact-label">Deliveries completed</span>
+        </div>
+        <div class="impact-card">
+          <span class="impact-number" id="iStatShelters">—</span>
+          <span class="impact-label">Shelters registered</span>
+        </div>
+        <div class="impact-card">
+          <span class="impact-number" id="iStatVolunteers">—</span>
+          <span class="impact-label">Volunteers registered</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">❄ Blanket Run</div>
+        <p class="footer-tagline">Donate warmth. Deliver hope.<br>Built for WeMakeDevs Winter Hacks 2026.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Dashboards</h4>
+        <ul>
+          <li><a href="donor.html">Donor</a></li>
+          <li><a href="shelter.html">Shelter</a></li>
+          <li><a href="volunteer.html">Volunteer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><button class="btn btn-sm btn-ghost" style="color:#8ba8c0;border-color:#3a5a76" data-auth="register">Register</button></li>
+          <li><button class="btn btn-sm btn-ghost" style="color:#8ba8c0;border-color:#3a5a76;margin-top:6px" data-auth="login">Log in</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Blanket Run</span>
+      <span>Built with Flask · SQLite · Vanilla JS · AWS-ready</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Auth modal ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="authClose" aria-label="Close">✕</button>
+    <h2 id="authTitle">Log in</h2>
+    <p class="modal-subtitle" id="authSubtitle">Welcome back to Blanket Run.</p>
+    <div id="authAlert" aria-live="polite"></div>
+    <form id="authForm" novalidate>
+
+      <!-- Register only -->
+      <div class="field" data-reg hidden>
+        <label for="fullName">Full name</label>
+        <input id="fullName" autocomplete="name" placeholder="Your full name">
+        <span class="err" id="errFullName"></span>
+      </div>
+
+      <!-- Always visible -->
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <span class="err" id="errEmail"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+        <span class="err" id="errPassword"></span>
+      </div>
+
+      <!-- Register only -->
+      <div class="field" data-reg hidden>
+        <label for="role">I am a</label>
+        <select id="role">
+          <option value="donor">Donor — I have supplies to give</option>
+          <option value="shelter">Shelter — I need supplies</option>
+          <option value="volunteer">Volunteer — I can deliver</option>
+        </select>
+      </div>
+
+      <!-- Shelter only -->
+      <div class="field" data-reg data-shelter hidden>
+        <label for="shelterName">Shelter name</label>
+        <input id="shelterName" autocomplete="organization" placeholder="Name of your shelter or organisation">
+        <span class="err" id="errShelterName"></span>
+      </div>
+      <div class="field" data-reg data-shelter hidden>
+        <label for="shelterLocation">Shelter address / location</label>
+        <input id="shelterLocation" autocomplete="street-address" placeholder="Full address where deliveries arrive">
+        <span class="err" id="errShelterLocation"></span>
+      </div>
+      <div class="field" data-reg data-shelter hidden>
+        <label for="shelterPhone">Contact phone <span style="font-weight:400;color:var(--mute)">(optional)</span></label>
+        <input id="shelterPhone" type="tel" autocomplete="tel" placeholder="+91 …">
+      </div>
+
+      <button class="btn" id="authSubmit" type="submit" style="width:100%;margin-top:4px">Log in</button>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="authSwitch" type="button" style="flex:1">Create account instead</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="auth-ui.js"></script>
+</body>
+</html>

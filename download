@@ -1,0 +1,49 @@
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.python-version
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+# Never commit real values. See .env.example for the list of required variables.
+.env
+.env.*
+!.env.example
+.env.local          # Vercel CLI local dev overrides
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ── Vercel ────────────────────────────────────────────────────────────────────
+.vercel/            # created by `vercel link` — contains project/org IDs, not secrets,
+                    # but kept out of Git to avoid confusion across team members
+
+# ── AWS ───────────────────────────────────────────────────────────────────────
+.aws-sam/
+.sam/
+.sam-build/
+samconfig.toml
+
+# ── SQLite (local dev database — contains test/user data) ────────────────────
+*.db
+*.db-shm
+*.db-wal
+
+# ── Node (not used in this project, but prevents accidental commits) ──────────
+node_modules/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.pyc
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/

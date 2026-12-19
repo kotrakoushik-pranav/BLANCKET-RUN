@@ -1,0 +1,15 @@
+.aws-sam/
+.sam/
+.sam-build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+samconfig.toml
+
+# Local SQLite database (contains test/user data — never commit)
+*.db
+*.db-shm
+*.db-wal

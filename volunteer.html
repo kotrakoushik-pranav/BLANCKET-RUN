@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer dashboard – Blanket Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">Blanket Run</a>
+    <span style="color:#9dd5e8;font-size:.9rem;margin-left:4px">/ Volunteer</span>
+    <button class="btn btn-sm btn-ghost" id="logout" type="button" style="color:#cfe0ec;border-color:#4a6a8a;margin-left:auto">Log out</button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="side" aria-label="Volunteer sections">
+    <a href="#overview" aria-current="true">📊 Overview</a>
+    <a href="#available">🗺️ Available tasks</a>
+    <a href="#my-tasks">🚗 My deliveries</a>
+    <a href="#profile">👤 Profile</a>
+  </nav>
+
+  <main class="main" id="main">
+    <div id="alerts" role="status" aria-live="polite"></div>
+
+    <!-- Overview -->
+    <section id="overview">
+      <h1>Volunteer dashboard</h1>
+      <p class="text-muted">Claim a delivery task, collect the supplies, and update each step. Full addresses are shown only after you successfully claim a task.</p>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-number" id="statAvailable">—</span><span class="stat-label">Available tasks</span></div>
+        <div class="stat-card"><span class="stat-number" id="statActive">—</span><span class="stat-label">My active deliveries</span></div>
+        <div class="stat-card"><span class="stat-number" id="statDelivered">—</span><span class="stat-label">Completed deliveries</span></div>
+      </div>
+    </section>
+
+    <!-- Available tasks -->
+    <section id="available">
+      <h2>Available delivery tasks</h2>
+      <p class="text-muted">Pickup area and destination area are approximate until you claim a task. Only one volunteer can hold each task.</p>
+      <div id="availableTasks">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+    </section>
+
+    <!-- My deliveries -->
+    <section id="my-tasks">
+      <h2>My deliveries</h2>
+      <p class="text-muted">Full pickup and delivery addresses are shown here after claiming. Update status at each step.</p>
+      <div id="myTasks">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile">
+      <h2>Volunteer profile</h2>
+      <div class="card" id="profileCard" style="max-width:480px">
+        <div class="spinner-wrap"><div class="spinner" role="status"><span class="sr-only">Loading…</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="common.js"></script>
+<script src="volunteer.js"></script>
+</body>
+</html>
