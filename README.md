@@ -1,4 +1,736 @@
-# Blanket Run
+ # 🧣 Blanket Run
+### Donate Warmth. Deliver Hope.
+
+**A technology-powered humanitarian platform connecting winter essentials with the people who need them most.**
+
+<p align="center">
+  <strong>WeMakeDevs Winter Hacks 2026</strong>
+</p>
+
+---
+
+## 🌍 About the Project
+
+Blanket Run is a humanitarian donation and delivery coordination platform designed to make winter relief more accessible, organized, and efficient.
+
+Every winter, many people struggle to access essential supplies such as blankets, jackets, sweaters, socks, and other winter necessities. At the same time, individuals and organizations are willing to donate these resources, but connecting available donations with the right people can be difficult.
+
+**Blanket Run bridges this gap.**
+
+The platform connects three important groups:
+
+- **Donors:** People who want to contribute winter essentials.
+- **Shelters:** Organizations that need winter supplies for the communities they support.
+- **Volunteers:** Individuals who help collect and deliver donations.
+
+Through automated donation matching, quantity tracking, and volunteer delivery coordination, Blanket Run creates a transparent journey from donation to delivery.
+
+Our mission is simple:
+
+> Make sure warmth reaches the people who need it, when they need it.
+
+---
+
+## ✨ Key Features
+
+### 👤 1. Donor Management
+
+Donors can:
+
+- Create an account and securely log in.
+- List available winter essentials.
+- Specify item type, quantity, condition, and pickup address.
+- Track donation progress.
+- View donation history.
+- Cancel eligible unmatched donations.
+
+### 🏠 2. Shelter Management
+
+Shelters can:
+
+- Register and create shelter profiles.
+- Submit winter supply requests.
+- Specify required item types and quantities.
+- Set urgency levels.
+- View available matching donations.
+- Monitor request fulfillment.
+- Track completed and pending requests.
+
+### 🚚 3. Volunteer Management
+
+Volunteers can:
+
+- Register and access their dashboard.
+- Discover available delivery tasks.
+- Claim delivery tasks.
+- View pickup and destination information after claiming.
+- Update delivery progress.
+- Track active and completed deliveries.
+
+### 🤖 4. Intelligent Donation Matching
+
+The platform includes an automated matching mechanism that:
+
+- Matches donations with compatible shelter requests.
+- Prioritizes urgent requests.
+- Supports partial-quantity matching.
+- Tracks remaining donation quantities.
+- Prevents over-allocation.
+- Creates delivery tasks from successful matches.
+
+**Example:**
+
+A donor contributes 10 blankets, while a shelter requests 6 blankets.
+
+The matching system can allocate 6 blankets to that shelter while keeping the remaining 4 available for another request.
+
+### 🔐 5. Secure Role-Based Access
+
+- Separate donor, shelter, and volunteer experiences.
+- JWT-based authentication.
+- Password hashing using PBKDF2-SHA256.
+- Server-side role and ownership validation.
+- Protected API endpoints.
+- Privacy-conscious address handling.
+
+### 📍 6. Delivery Tracking
+
+Delivery statuses follow a structured workflow:
+
+`ASSIGNED → PICKED UP → IN TRANSIT → DELIVERED`
+
+Users can monitor progress throughout the delivery process.
+
+### 📊 7. Impact Statistics
+
+The platform provides statistics for:
+
+- Total donations.
+- Completed deliveries.
+- Shelters served.
+- Active volunteers.
+
+Statistics are retrieved from the backend rather than using fabricated demonstration values.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5 |
+| Styling | CSS3 |
+| Client-side logic | JavaScript |
+| Backend framework | Python Flask |
+| Local database | SQLite |
+| Production database | PostgreSQL |
+| Database hosting | Neon |
+| Authentication | JWT |
+| Password security | PBKDF2-SHA256 |
+| API communication | REST API |
+| Production hosting | Vercel |
+| Version control | Git and GitHub |
+| AWS deployment path | AWS SAM, Lambda, DynamoDB, Cognito |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                    BLANKET RUN
+                         |
+               Frontend Application
+                 HTML / CSS / JS
+                         |
+                    REST APIs
+                         |
+                   Flask Backend
+                         |
+          +--------------+--------------+
+          |              |              |
+       DONORS         SHELTERS       VOLUNTEERS
+          |              |              |
+          +--------------+--------------+
+                         |
+               Donation Matching
+                         |
+                Delivery Tasks
+                         |
+                  Database
+                         |
+             +-----------+-----------+
+             |                       |
+          SQLite                 PostgreSQL
+       Local Development         Production
+                                      |
+                                    Neon
+```
+
+### Production Architecture
+
+```text
+             USER / BROWSER
+                    |
+                   HTTPS
+                    |
+                  VERCEL
+                    |
+          +---------+---------+
+          |                   |
+      Frontend            Flask API
+     Static Files       Python Functions
+                              |
+                         PostgreSQL
+                              |
+                             NEON
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+blanket-run/
+│
+├── api/
+│   └── index.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── donor.html
+│   ├── shelter.html
+│   ├── volunteer.html
+│   │
+│   ├── style.css
+│   ├── config.js
+│   ├── api.js
+│   ├── auth-ui.js
+│   ├── common.js
+│   ├── donor.js
+│   ├── shelter.js
+│   ├── volunteer.js
+│   └── README.md
+│
+├── backend/
+│   ├── local_server.py
+│   ├── API_CONTRACT.md
+│   ├── requirements.txt
+│   │
+│   ├── src/
+│   │   ├── app.py
+│   │   └── domain.py
+│   │
+│   ├── tests/
+│   │   ├── test_api_views.py
+│   │   └── test_domain.py
+│   │
+│   ├── template.yaml
+│   └── README.md
+│
+├── requirements.txt
+├── vercel.json
+├── .env.example
+├── .gitignore
+├── START_LOCAL.bat
+├── LOCAL_SETUP.md
+└── README.md
+```
+
+---
+
+## ⚙️ Installation and Local Setup
+
+### Prerequisites
+
+Install the following:
+
+- Python 3.10 or higher.
+- Git.
+- A modern web browser.
+- Kiro, VS Code, or another code editor.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/blanket-run.git
+```
+
+Navigate into the project:
+
+```bash
+cd blanket-run
+```
+
+### Step 2: Create a Python Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+py -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+### Step 3: Install Local Backend Dependencies
+
+```powershell
+python -m pip install --upgrade pip
+pip install Flask Flask-Cors
+```
+
+### Step 4: Start the Backend
+
+Open a terminal:
+
+```powershell
+cd backend
+python local_server.py
+```
+
+Backend address:
+
+```text
+http://localhost:5000
+```
+
+The SQLite database is initialized automatically by the local backend.
+
+### Step 5: Start the Frontend
+
+Open another terminal from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m http.server 8000 --directory frontend
+```
+
+Open:
+
+```text
+http://localhost:8000
+```
+
+**Important:** Do not open `frontend/index.html` directly using a `file:///` browser address.
+
+Keep both servers running while testing the application.
+
+### Alternative: One-click Windows Startup
+
+Double-click:
+
+```text
+START_LOCAL.bat
+```
+
+This launcher prepares the local environment and starts the frontend and backend.
+
+Refer to `LOCAL_SETUP.md` for additional instructions.
+
+---
+
+## 🔌 API Documentation
+
+The application uses REST APIs for communication between the frontend and backend.
+
+### Base URLs
+
+Local development:
+
+```text
+http://localhost:5000
+```
+
+Production:
+
+```text
+https://YOUR_PROJECT.vercel.app/api
+```
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/me` | Retrieve current user profile |
+
+### Donation APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/donations` | Retrieve donations |
+| POST | `/api/donations` | Create a donation |
+| GET | `/api/donations/{id}` | Retrieve a donation |
+| PATCH | `/api/donations/{id}/status` | Update permitted donation status |
+
+### Shelter Request APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/requests` | Retrieve shelter requests |
+| POST | `/api/requests` | Create a supply request |
+| GET | `/api/requests/{id}` | Retrieve a specific request |
+| PATCH | `/api/requests/{id}/status` | Update permitted request status |
+
+### Volunteer APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks/available` | Retrieve available tasks |
+| GET | `/api/tasks/mine` | Retrieve assigned tasks |
+| POST | `/api/tasks/{id}/claim` | Claim a delivery task |
+| PATCH | `/api/tasks/{id}/status` | Update delivery status |
+
+### Platform Statistics
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/stats` | Retrieve platform statistics |
+
+### Authentication Header
+
+Protected endpoints require:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+---
+
+## 🔄 Donation Matching Workflow
+
+```text
+DONOR CREATES DONATION
+          |
+          v
+DONATION STORED
+          |
+          v
+SHELTER CREATES REQUEST
+          |
+          v
+MATCHING ENGINE
+          |
+          v
+CHECK ITEM TYPE
+          |
+          v
+CHECK AVAILABLE QUANTITY
+          |
+          v
+PRIORITIZE URGENCY
+          |
+          v
+CREATE DELIVERY TASK
+          |
+          v
+VOLUNTEER CLAIMS TASK
+          |
+          v
+PICKUP AND DELIVERY
+          |
+          v
+DELIVERY COMPLETED
+```
+
+The backend manages allocation and quantity updates to maintain consistency.
+
+---
+
+## 🗄️ Database Configuration
+
+### Local Environment
+
+SQLite is used for local development.
+
+Database file:
+
+```text
+backend/blanket_run_local.db
+```
+
+The local database is generated automatically.
+
+### Production Environment
+
+PostgreSQL is used for production deployment.
+
+Recommended provider:
+
+[Neon PostgreSQL](https://neon.tech)
+
+Create a Neon project and obtain its PostgreSQL connection string.
+
+Configure the following environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `JWT_SECRET` | JWT signing secret |
+| `ALLOWED_ORIGIN` | Allowed website origin |
+
+Example configuration:
+
+```env
+DATABASE_URL=your_postgresql_connection_string
+JWT_SECRET=your_secure_random_secret
+ALLOWED_ORIGIN=https://your-project.vercel.app
+```
+
+Never upload actual credentials to GitHub.
+
+The production database schema must be initialized before using registration, authentication, or other database-dependent APIs.
+
+---
+
+## ☁️ Deployment on Vercel
+
+Blanket Run includes a `vercel.json` configuration for hosting the frontend and Flask API.
+
+### Step 1: Push the project to GitHub
+
+```bash
+git add .
+git commit -m "Complete Blanket Run platform"
+git push origin main
+```
+
+Ensure that environment files and local database files are excluded.
+
+### Step 2: Create a Neon Database
+
+1. Visit [Neon](https://neon.tech).
+2. Create a PostgreSQL project.
+3. Copy the connection string.
+4. Configure the database schema using `api/index.py` and its `init_db()` function.
+
+### Step 3: Connect GitHub to Vercel
+
+1. Visit [Vercel](https://vercel.com).
+2. Sign in with GitHub.
+3. Import the Blanket Run repository.
+4. Select the repository root directory.
+5. Use the Other framework preset.
+6. Keep the existing Vercel configuration.
+
+### Step 4: Configure Environment Variables
+
+Add:
+
+```text
+DATABASE_URL
+JWT_SECRET
+ALLOWED_ORIGIN
+```
+
+Use actual production values.
+
+### Step 5: Configure Production Frontend
+
+In `frontend/config.js`, ensure:
+
+```javascript
+var LOCAL_MODE = false;
+```
+
+The production API base should be:
+
+```javascript
+var PROD_API = "/api";
+```
+
+### Step 6: Deploy
+
+Click Deploy.
+
+After deployment, verify:
+
+```text
+https://YOUR_PROJECT.vercel.app
+```
+
+Backend health check:
+
+```text
+https://YOUR_PROJECT.vercel.app/api/
+```
+
+Expected health response:
+
+```json
+{
+  "status": "ok",
+  "mode": "vercel",
+  "message": "Blanket Run API is running."
+}
+```
+
+See `LOCAL_SETUP.md` and the deployment configuration for additional details.
+
+---
+
+## 🔐 Security and Privacy
+
+Security is an important part of Blanket Run.
+
+The application incorporates:
+
+- Password hashing.
+- JWT-based authentication.
+- Server-side authorization.
+- Role-based access control.
+- User ownership verification.
+- Input validation.
+- Database transaction handling.
+- Duplicate task-claim prevention.
+- Protection against donation over-allocation.
+- Privacy-conscious pickup and delivery information.
+
+**Address privacy:** Volunteers receive coarse location information before claiming a task. Exact route details are provided only after a successful claim, according to the backend authorization rules.
+
+Production deployment must use HTTPS, secure environment variables, and appropriate database access controls.
+
+---
+
+## 🧪 Testing
+
+The backend includes automated tests for important domain and API-view behavior.
+
+From the project directory:
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+The included tests cover selected business rules such as:
+
+- Donation status calculations.
+- Request status calculations.
+- Delivery progress.
+- Quantity validation.
+- Pickup-area privacy.
+
+Passing these tests does not replace full integration testing against the production database and authentication system.
+
+### Manual Testing Checklist
+
+- [ ] Donor registration.
+- [ ] Shelter registration.
+- [ ] Volunteer registration.
+- [ ] User login.
+- [ ] Donation creation.
+- [ ] Shelter request creation.
+- [ ] Automatic donation matching.
+- [ ] Partial-quantity matching.
+- [ ] Volunteer task claiming.
+- [ ] Duplicate-claim prevention.
+- [ ] Delivery status updates.
+- [ ] Donation and request tracking.
+- [ ] Unauthorized access prevention.
+- [ ] Address privacy.
+- [ ] Platform statistics.
+
+---
+
+## 🎯 Project Objectives
+
+Blanket Run aims to:
+
+1. Simplify winter-essential donations.
+2. Connect donors with organizations that need supplies.
+3. Improve coordination between shelters and volunteers.
+4. Reduce delays in winter-relief distribution.
+5. Increase transparency throughout the donation process.
+6. Encourage community participation in humanitarian initiatives.
+
+---
+
+## 🚀 Future Enhancements
+
+Potential future improvements include:
+
+- Live GPS delivery tracking.
+- Interactive delivery maps.
+- AI-assisted demand forecasting.
+- Smart geographical donation matching.
+- Email and SMS notifications.
+- Volunteer reputation and recognition.
+- Multilingual accessibility.
+- Advanced impact analytics.
+- Donation verification and reporting.
+- Mobile application support.
+
+These are proposed enhancements and should not be considered implemented unless added to the application.
+
+---
+
+## 👥 Team
+
+**Team Name:** EDITH
+
+**Project:** Blanket Run
+
+**Competition:** WeMakeDevs Winter Hacks 2026
+
+**Project Category:** Social Impact / Humanitarian Technology
+
+---
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome.
+
+To contribute:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Test your implementation.
+5. Submit a pull request.
+
+Example:
+
+```bash
+git checkout -b feature/new-feature
+git add .
+git commit -m "Add new feature"
+git push origin feature/new-feature
+```
+
+---
+
+## 📄 License
+
+This project is developed as a hackathon project.
+
+Add an appropriate open-source license before granting public reuse or redistribution rights.
+
+---
+
+## ❤️ Our Vision
+
+We believe technology should do more than make everyday tasks easier.
+
+It should help people help each other.
+
+A blanket donated by one person can become warmth for another. A volunteer's time can become hope for an entire community.
+
+**Blanket Run — Donate Warmth. Deliver Hope.**
+
+*Because nobody should face winter alone.*
 
 **Donate warmth. Deliver hope.**
 
